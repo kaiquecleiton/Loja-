@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMISA 10 — Loja Oficial de Camisetas de Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A0F2C;
+    --navy-mid: #1A1F3A;
+    --navy-light: #252B4A;
+    --gold: #F5B800;
+    --white: #FFFFFF;
+    --red: #E63329;
+    --green: #00A651;
+    --text-muted: #8891B4;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(10,15,44,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,184,0,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+  }
+  .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.75rem; font-weight: 900; letter-spacing: 0.04em; color: var(--white); cursor: pointer; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+  .cart-btn {
+    background: var(--gold); color: var(--navy); border: none;
+    padding: 0.45rem 1.1rem; border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 800;
+    letter-spacing: 0.06em; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .cart-btn:hover { background: #ffc91a; transform: translateY(-1px); }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding: 80px 5% 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 75% 40%, rgba(245,184,0,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(230,51,41,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,184,0,0.1); border: 1px solid rgba(245,184,0,0.3);
+    border-radius: 2px; padding: 0.3rem 0.75rem;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 900;
+    line-height: 0.92; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-title .line-gold { color: var(--gold); display: block; }
+  .hero-title .line-outline { display: block; -webkit-text-stroke: 2px var(--white); color: transparent; }
+  .hero-sub { font-size: 1rem; color: var(--text-muted); line-height: 1.7; max-width: 420px; margin-bottom: 2.5rem; }
+  .hero-ctas { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; background: var(--gold); color: var(--navy);
+    border: none; cursor: pointer; padding: 0.9rem 2rem; border-radius: 4px;
+    text-decoration: none; display: inline-block; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,184,0,0.35); }
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.25); cursor: pointer; padding: 0.85rem 2rem;
+    border-radius: 4px; text-decoration: none; display: inline-block; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.25rem; }
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; height: 560px; }
+  .jersey-showcase { position: relative; width: 320px; height: 360px; }
+  .jersey-card-hero { position: absolute; background: var(--navy-mid); border-radius: 16px; overflow: hidden; transition: transform 0.4s ease; }
+  .jersey-card-hero.main { width: 260px; height: 300px; top: 30px; left: 30px; z-index: 3; border: 1px solid rgba(245,184,0,0.25); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,184,0,0.1); }
+  .jersey-card-hero.back-1 { width: 240px; height: 280px; top: 10px; left: 60px; z-index: 2; opacity: 0.55; transform: rotate(4deg); }
+  .jersey-card-hero.back-2 { width: 240px; height: 280px; top: 5px; left: 90px; z-index: 1; opacity: 0.3; transform: rotate(8deg); }
+  .jch-image { width: 100%; height: 68%; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: linear-gradient(135deg, #1A2060 0%, #0D1545 100%); }
+  .jch-info { padding: 1rem; }
+  .jch-team { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+  .jch-price { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-top: 0.2rem; }
+  .badge-new { position: absolute; top: 1rem; right: 1rem; background: var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2px; }
+  .floating-tag { position: absolute; background: var(--gold); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; padding: 0.4rem 0.8rem; border-radius: 4px; box-shadow: 0 4px 16px rgba(245,184,0,0.4); }
+  .floating-tag.t1 { bottom: 20px; left: -20px; transform: rotate(-3deg); }
+  .floating-tag.t2 { top: 0px; right: -10px; transform: rotate(2deg); }
+
+  /* ── SECTIONS ── */
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .section-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: 0.01em; }
+  .section-title .outline { -webkit-text-stroke: 1.5px var(--white); color: transparent; }
+  .section { padding: 5rem 5%; }
+  .section-alt { background: var(--navy-mid); }
+
+  /* ── LEAGUES ── */
+  .leagues-strip { padding: 3rem 5%; background: var(--navy-light); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .leagues-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.5rem; text-align: center; }
+  .leagues-row { display: flex; justify-content: center; align-items: center; gap: 3rem; flex-wrap: wrap; }
+  .league-item { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; cursor: pointer; transition: opacity 0.2s; opacity: 0.5; }
+  .league-item:hover { opacity: 1; }
+  .league-icon { font-size: 2.2rem; }
+  .league-name { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* ── FILTERS ── */
+  .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 3px; border: 1.5px solid rgba(255,255,255,0.15); background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(245,184,0,0.07); }
+
+  /* ── JERSEY GRID ── */
+  .jersey-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+  .jersey-card { background: var(--navy-mid); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; }
+  .jersey-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.45); border-color: rgba(245,184,0,0.35); }
+  .jersey-card:hover .jersey-img { transform: scale(1.05); }
+  .jersey-card:hover .add-to-cart-btn { opacity: 1; transform: translateY(0); }
+  .jersey-img-wrap { height: 200px; overflow: hidden; position: relative; background: linear-gradient(135deg, var(--navy-light) 0%, #111830 100%); display: flex; align-items: center; justify-content: center; }
+  .jersey-img { font-size: 5rem; transition: transform 0.4s ease; user-select: none; line-height: 1; }
+  .jersey-diagonal { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(to bottom right, transparent 49.5%, var(--navy-mid) 50%); }
+  .badge { position: absolute; top: 0.75rem; left: 0.75rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 2px; }
+  .badge-lancamento { background: var(--red); color: #fff; }
+  .badge-mais-vendido { background: var(--gold); color: var(--navy); }
+  .badge-exclusivo { background: var(--navy); color: var(--gold); border: 1px solid var(--gold); }
+  .jersey-body { padding: 1rem 1rem 0.5rem; }
+  .jersey-nation { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .jersey-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.1; margin-bottom: 0.5rem; }
+  .jersey-type { font-size: 0.72rem; color: var(--text-muted); }
+  .jersey-footer { padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.5rem; }
+  .jersey-price-old { font-size: 0.72rem; color: var(--text-muted); text-decoration: line-through; }
+  .jersey-price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+  .add-to-cart-btn { background: var(--gold); color: var(--navy); border: none; padding: 0.45rem 0.9rem; border-radius: 3px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s, background 0.2s; }
+  .add-to-cart-btn:hover { background: #ffc91a; }
+
+  /* ── FEATURED BANNER ── */
+  .featured-banner { background: linear-gradient(135deg, #0F1A60 0%, #1A0A40 100%); border-radius: 14px; padding: 3.5rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; border: 1px solid rgba(245,184,0,0.2); position: relative; overflow: hidden; margin: 0 5% 5rem; }
+  .featured-banner::before { content: ''; position: absolute; right: -60px; top: -60px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(245,184,0,0.15) 0%, transparent 70%); pointer-events: none; }
+  .fb-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .fb-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; text-transform: uppercase; line-height: 0.95; margin-bottom: 1rem; }
+  .fb-desc { font-size: 0.9rem; color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+  .fb-visual { font-size: 8rem; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5)); }
+
+  /* ── SIZE GUIDE ── */
+  .size-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .size-card { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .size-card:hover { border-color: var(--gold); background: rgba(245,184,0,0.04); }
+  .size-letter { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .size-range { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* ── FOOTER ── */
+  footer { background: #060A1C; padding: 4rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .logo { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+  .footer-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.7; max-width: 260px; }
+  .footer-col-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.83rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.75rem; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; background: var(--gold); color: var(--navy); padding: 0.8rem 1.4rem; border-radius: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 8px 30px rgba(0,0,0,0.4); transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+  .toast.show { transform: translateX(0); }
+
+  /* ════════════════════════════════
+     PRODUCT PAGE
+  ════════════════════════════════ */
+  #page-product {
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+
+  /* breadcrumb */
+  .breadcrumb {
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; color: var(--text-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb-sep { opacity: 0.4; }
+  .breadcrumb-current { color: var(--white); }
+
+  /* main product layout */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    padding: 3rem 5% 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* image gallery */
+  .product-gallery {}
+  .gallery-main {
+    background: linear-gradient(135deg, var(--navy-light) 0%, #0D1545 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(245,184,0,0.15);
+    height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .gallery-main::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 30%, rgba(245,184,0,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .gallery-badge {
+    position: absolute; top: 1.25rem; left: 1.25rem;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 3px;
+  }
+  .gallery-thumbs {
+    display: flex; gap: 0.75rem;
+  }
+  .thumb {
+    flex: 1; height: 90px;
+    background: var(--navy-mid);
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .thumb:hover, .thumb.active { border-color: var(--gold); }
+
+  /* product info */
+  .product-info {}
+  .product-nation {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900;
+    text-transform: uppercase; line-height: 0.95; margin-bottom: 0.5rem;
+  }
+  .product-type { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  /* rating */
+  .product-rating {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.05em; }
+  .rating-num { font-size: 0.85rem; font-weight: 600; }
+  .rating-count { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* price block */
+  .price-block { margin-bottom: 2rem; }
+  .price-old { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; margin-bottom: 0.25rem; }
+  .price-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1;
+  }
+  .price-installment { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; }
+  .price-pix {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(0,166,81,0.12); border: 1px solid rgba(0,166,81,0.3);
+    border-radius: 3px; padding: 0.3rem 0.7rem;
+    font-size: 0.78rem; font-weight: 600; color: #00C660; margin-top: 0.6rem;
+  }
+
+  /* size picker */
+  .picker-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .picker-label a { color: var(--gold); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .size-picker { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  .size-opt {
+    width: 52px; height: 44px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    background: transparent; color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .size-opt:hover { border-color: var(--gold); color: var(--gold); }
+  .size-opt.selected { border-color: var(--gold); background: rgba(245,184,0,0.12); color: var(--gold); }
+  .size-opt.unavailable { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
+
+  /* color picker */
+  .color-opts { display: flex; gap: 0.6rem; margin-bottom: 1.75rem; }
+  .color-swatch {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .color-swatch:hover { transform: scale(1.12); }
+  .color-swatch.selected { border-color: var(--gold); }
+  .color-swatch.selected::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--gold); }
+
+  /* quantity */
+  .qty-row { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+  .qty-ctrl {
+    display: flex; align-items: center;
+    border: 1.5px solid rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden;
+  }
+  .qty-btn {
+    width: 40px; height: 44px;
+    background: transparent; color: var(--white); border: none;
+    font-size: 1.3rem; cursor: pointer; transition: background 0.2s;
+  }
+  .qty-btn:hover { background: rgba(255,255,255,0.07); }
+  .qty-num { width: 44px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; background: transparent; border: none; color: var(--white); }
+
+  /* CTA buttons */
+  .product-ctas { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.75rem; }
+  .btn-buy-now {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    border: none; cursor: pointer; padding: 1rem 2rem; border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-buy-now:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,184,0,0.35); }
+  .btn-add-cart {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.25); cursor: pointer; padding: 1rem 2rem; border-radius: 6px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-add-cart:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+  /* guarantees */
+  .guarantees { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .guarantee-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); }
+  .guarantee-icon { font-size: 1rem; }
+
+  /* tabs */
+  .product-tabs { padding: 0 5% 5rem; max-width: 1200px; margin: 0 auto; }
+  .tab-nav { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: transparent; border: none; color: var(--text-muted); cursor: pointer;
+    padding: 0.75rem 1.5rem; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .tab-panel p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .feature-list li { font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.6rem; }
+  .feature-list li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  /* reviews */
+  .reviews-summary { display: flex; align-items: center; gap: 3rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .review-score { font-family: 'Barlow Condensed', sans-serif; font-size: 5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .review-stars-big { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .review-total { font-size: 0.78rem; color: var(--text-muted); }
+  .bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem; }
+  .bar-label { font-size: 0.75rem; color: var(--text-muted); width: 40px; text-align: right; }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--gold); border-radius: 3px; }
+  .bar-pct { font-size: 0.72rem; color: var(--text-muted); width: 30px; }
+  .review-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+  .review-card { background: var(--navy-mid); border-radius: 10px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.06); }
+  .review-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+  .reviewer-name { font-weight: 600; font-size: 0.88rem; }
+  .review-date { font-size: 0.72rem; color: var(--text-muted); }
+  .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
+  .review-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* related */
+  .related-section { padding: 0 5% 5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .product-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-main { height: 300px; font-size: 7rem; }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; text-align: center; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-ctas { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { height: 320px; }
+    .jersey-showcase { transform: scale(0.85); }
+    .featured-banner { grid-template-columns: 1fr; padding: 2rem; }
+    .fb-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .reviews-summary { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="goHome()">CAMISA<span>10</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goHome()">Início</a></li>
+    <li><a href="#" onclick="goHome();setTimeout(()=>scrollTo('produtos'),300)">Produtos</a></li>
+    <li><a href="#" onclick="goHome();setTimeout(()=>scrollTo('ligas'),300)">Ligas</a></li>
+    <li><a href="#" onclick="goHome();setTimeout(()=>scrollTo('tamanhos'),300)">Guia de Tamanhos</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="showToast('🛒 Carrinho aberto!')">
+      🛒 Carrinho <span id="cart-count" style="background:var(--navy);color:var(--gold);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:900;">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════ PAGE: HOME ══════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Nova Temporada 2025/26</div>
+      <h1 class="hero-title">
+        <span>Vista</span>
+        <span class="line-gold">Suas</span>
+        <span class="line-outline">Cores</span>
+      </h1>
+      <p class="hero-sub">Camisetas oficiais e retrô dos maiores times do Brasil e do mundo. Qualidade premium, entrega rápida, autenticidade garantida.</p>
+      <div class="hero-ctas">
+        <a href="#produtos" class="btn-primary" onclick="scrollTo('produtos')">Ver Coleção</a>
+        <a href="#ligas" class="btn-ghost" onclick="scrollTo('ligas')">Por Liga</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">+500</div><div class="stat-label">Modelos</div></div>
+        <div><div class="stat-num">60+</div><div class="stat-label">Times</div></div>
+        <div><div class="stat-num">48h</div><div class="stat-label">Entrega</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="jersey-showcase">
+        <div class="jersey-card-hero back-2"><div class="jch-image">🟢</div></div>
+        <div class="jersey-card-hero back-1"><div class="jch-image">🔵</div></div>
+        <div class="jersey-card-hero main">
+          <div class="badge-new">Novo</div>
+          <div class="jch-image">🟡</div>
+          <div class="jch-info">
+            <div class="jch-team">Seleção Brasileira</div>
+            <div class="jch-price">R$ 349,90</div>
+          </div>
+        </div>
+        <div class="floating-tag t1">🏆 Oficial 2026</div>
+        <div class="floating-tag t2">⚡ Frete grátis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAGUES STRIP -->
+  <div class="leagues-strip" id="ligas">
+    <div class="leagues-label">Disponível nas principais ligas</div>
+    <div class="leagues-row">
+      <div class="league-item" onclick="filterBy('nacional')"><div class="league-icon">🇧🇷</div><div class="league-name">Brasileirão</div></div>
+      <div class="league-item" onclick="filterBy('nacional')"><div class="league-icon">🏆</div><div class="league-name">Libertadores</div></div>
+      <div class="league-item" onclick="filterBy('europa')"><div class="league-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div><div class="league-name">Premier League</div></div>
+      <div class="league-item" onclick="filterBy('europa')"><div class="league-icon">🇪🇸</div><div class="league-name">La Liga</div></div>
+      <div class="league-item" onclick="filterBy('europa')"><div class="league-icon">⭐</div><div class="league-name">Champions</div></div>
+      <div class="league-item" onclick="filterBy('europa')"><div class="league-icon">🇮🇹</div><div class="league-name">Serie A</div></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="section" id="produtos">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Coleção 2025/26</div>
+        <h2 class="section-title">Mais <span class="outline">Vendidos</span></h2>
+      </div>
+      <button class="btn-ghost" style="font-size:0.85rem;padding:0.5rem 1.2rem;" onclick="setFilter(document.querySelector('.filter-btn'),'todos')">Ver tudo</button>
+    </div>
+    <div class="filters" id="filter-btns">
+      <button class="filter-btn active" onclick="setFilter(this,'todos')">Todos</button>
+      <button class="filter-btn" onclick="setFilter(this,'nacional')">Times Nacionais</button>
+      <button class="filter-btn" onclick="setFilter(this,'europa')">Times Europeus</button>
+      <button class="filter-btn" onclick="setFilter(this,'selecoes')">Seleções</button>
+      <button class="filter-btn" onclick="setFilter(this,'retro')">Retrô</button>
+    </div>
+    <div class="jersey-grid" id="jersey-grid"></div>
+  </section>
+
+  <!-- FEATURED BANNER -->
+  <div class="featured-banner">
+    <div>
+      <div class="fb-tag">⚡ Edição Limitada — Copa do Mundo 2026</div>
+      <h2 class="fb-title">Camiseta Oficial<br>Seleção Canarinho</h2>
+      <p class="fb-desc">A camisa mais icônica do futebol mundial, na versão oficial da Copa do Mundo 2026. Tecnologia Dri-Fit, escudo bordado, numeração oficial.</p>
+      <button class="btn-primary" style="margin-top:1.5rem;" onclick="openProduct(5)">Ver Produto — R$ 349,90</button>
+    </div>
+    <div class="fb-visual">🇧🇷</div>
+  </div>
+
+  <!-- SIZE GUIDE -->
+  <section class="section section-alt" id="tamanhos">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Guia de Tamanhos</div>
+        <h2 class="section-title">Vista do <span class="outline">Jeito Certo</span></h2>
+      </div>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Medidas em centímetros. Recomendamos medir o seu peitoral e comparar com a tabela abaixo.</p>
+    <div class="size-grid">
+      <div class="size-card"><div class="size-letter">PP</div><div class="size-range">Peitoral: 86–90 cm</div></div>
+      <div class="size-card"><div class="size-letter">P</div><div class="size-range">Peitoral: 90–96 cm</div></div>
+      <div class="size-card"><div class="size-letter">M</div><div class="size-range">Peitoral: 96–102 cm</div></div>
+      <div class="size-card"><div class="size-letter">G</div><div class="size-range">Peitoral: 102–108 cm</div></div>
+      <div class="size-card"><div class="size-letter">GG</div><div class="size-range">Peitoral: 108–116 cm</div></div>
+      <div class="size-card"><div class="size-letter">XG</div><div class="size-range">Peitoral: 116–124 cm</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contato">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo" onclick="goHome()">CAMISA<span>10</span></span>
+        <p class="footer-desc">Sua loja especializada em camisetas de time. Produtos originais, atendimento premium e a maior variedade do Brasil.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegação</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="goHome()">Início</a></li>
+          <li><a href="#" onclick="scrollTo('produtos')">Produtos</a></li>
+          <li><a href="#" onclick="scrollTo('ligas')">Ligas</a></li>
+          <li><a href="#" onclick="scrollTo('tamanhos')">Tamanhos</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Times</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="openProduct(0)">Flamengo</a></li>
+          <li><a href="#" onclick="openProduct(1)">Corinthians</a></li>
+          <li><a href="#" onclick="openProduct(2)">Palmeiras</a></li>
+          <li><a href="#" onclick="openProduct(5)">Seleção Brasileira</a></li>
+          <li><a href="#" onclick="openProduct(3)">Real Madrid</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Ajuda</div>
+        <ul class="footer-links">
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Rastrear pedido</a></li>
+          <li><a href="#">Frete e prazo</a></li>
+          <li><a href="#">Fale conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CAMISA10. Todos os direitos reservados.</span>
+      <span>🔒 Compra 100% segura · Pagamento via PIX, cartão e boleto</span>
+    </div>
+  </footer>
+
+</div><!-- end page-home -->
+
+<!-- ══════ PAGE: PRODUCT ══════ -->
+<div id="page-product" class="page">
+
+  <div class="breadcrumb">
+    <a onclick="goHome()">Início</a>
+    <span class="breadcrumb-sep">›</span>
+    <a onclick="goHome();setTimeout(()=>scrollTo('produtos'),300)">Produtos</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current" id="bc-name">Flamengo</span>
+  </div>
+
+  <div class="product-layout">
+
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="gallery-main" id="pd-main-img">
+        <div id="pd-emoji" style="font-size:10rem"></div>
+        <div class="gallery-badge badge-mais-vendido" id="pd-badge" style="display:none"></div>
+      </div>
+      <div class="gallery-thumbs" id="pd-thumbs"></div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <div class="product-nation" id="pd-nation"></div>
+      <h1 class="product-name" id="pd-name"></h1>
+      <div class="product-type" id="pd-type"></div>
+
+      <div class="product-rating">
+        <span class="stars" id="pd-stars">★★★★★</span>
+        <span class="rating-num" id="pd-rating">4.8</span>
+        <span class="rating-count" id="pd-rcount">(124 avaliações)</span>
+      </div>
+
+      <div class="price-block">
+        <div class="price-old" id="pd-old-price"></div>
+        <div class="price-main" id="pd-price"></div>
+        <div class="price-installment" id="pd-installment"></div>
+        <div class="price-pix">🟢 5% de desconto no PIX: <strong id="pd-pix-price"></strong></div>
+      </div>
+
+      <!-- Size -->
+      <div class="picker-label">
+        Tamanho: <span id="pd-size-sel" style="color:var(--white)">—</span>
+        <a onclick="goHome();setTimeout(()=>scrollTo('tamanhos'),300)">Guia de tamanhos</a>
+      </div>
+      <div class="size-picker" id="pd-sizes"></div>
+
+      <!-- Color -->
+      <div class="picker-label" style="margin-bottom:0.75rem">Versão</div>
+      <div class="color-opts" id="pd-colors"></div>
+
+      <!-- Qty -->
+      <div class="qty-row">
+        <div class="picker-label" style="margin:0">Qtd.</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="pd-qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="product-ctas">
+        <button class="btn-buy-now" onclick="buyNow()">Comprar Agora</button>
+        <button class="btn-add-cart" onclick="addCurrentToCart()">+ Adicionar ao Carrinho</button>
+      </div>
+
+      <!-- Guarantees -->
+      <div class="guarantees">
+        <div class="guarantee-item"><span class="guarantee-icon">🚚</span> Frete grátis acima de R$ 199</div>
+        <div class="guarantee-item"><span class="guarantee-icon">🔄</span> Troca em 30 dias</div>
+        <div class="guarantee-item"><span class="guarantee-icon">✅</span> Produto oficial</div>
+        <div class="guarantee-item"><span class="guarantee-icon">🔒</span> Pagamento seguro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="product-tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-desc')">Descrição</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-specs')">Especificações</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-reviews')">Avaliações</button>
+    </div>
+
+    <div id="tab-desc" class="tab-panel active">
+      <p id="pd-desc-text"></p>
+      <ul class="feature-list" id="pd-features"></ul>
+    </div>
+
+    <div id="tab-specs" class="tab-panel">
+      <div id="pd-specs-table" style="display:grid;grid-template-columns:200px 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)"></div>
+    </div>
+
+    <div id="tab-reviews" class="tab-panel">
+      <div class="reviews-summary">
+        <div>
+          <div class="review-score" id="pd-rev-score">4.8</div>
+          <div class="review-stars-big">★★★★★</div>
+          <div class="review-total" id="pd-rev-total">124 avaliações</div>
+        </div>
+        <div style="flex:1;max-width:300px">
+          <div class="bar-row"><span class="bar-label">5 ★</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span class="bar-pct">78%</span></div>
+          <div class="bar-row"><span class="bar-label">4 ★</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-pct">14%</span></div>
+          <div class="bar-row"><span class="bar-label">3 ★</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span class="bar-pct">5%</span></div>
+          <div class="bar-row"><span class="bar-label">2 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span class="bar-pct">2%</span></div>
+          <div class="bar-row"><span class="bar-label">1 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+        </div>
+      </div>
+      <div class="review-cards" id="pd-reviews"></div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="related-section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Você também pode gostar</div>
+        <h2 class="section-title">Produtos <span class="outline">Relacionados</span></h2>
+      </div>
+    </div>
+    <div class="jersey-grid" id="related-grid"></div>
+  </div>
+
+</div><!-- end page-product -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const jerseys = [
+  {
+    id:0, name:'Flamengo', nation:'Rio de Janeiro · Brasil', type:'Camisa Titular 2025/26',
+    price:'R$ 289,90', priceNum:289.90, old:'R$ 349,90', emoji:'🔴⚫',
+    badge:'mais-vendido', label:'Mais Vendido', cat:['nacional'],
+    emojis:['🔴⚫','⚫🔴','⚪🔴'],
+    colorNames:['Titular','Away','Third'],
+    colorHex:['#E8001D','#1A1A1A','#FFFFFF'],
+    desc:'A camisa mais amada do Brasil em sua versão titular para a temporada 2025/26. Confeccionada em tecido Dri-Fit de alta performance, com escudo bordado e listras horizontais icônicas preto e vermelho.',
+    features:['Tecido Dri-Fit — absorção de suor e leveza máxima','Escudo bordado com fio dourado','Corte slim fit moderno','Lavável à máquina até 40°C','Numeração e nome personalizáveis'],
+    specs:[['Material','100% Poliéster Reciclado'],['Corte','Slim Fit'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Peso','160g (tam. M)'],['Origem','Brasil']],
+    rating:4.9, reviews:312,
+    userReviews:[
+      {name:'Carlos M.', date:'12 mai 2026', stars:5, text:'Qualidade impecável! A camisa chegou antes do prazo e o tecido é muito bom. Já usei em dois jogos e continua linda.'},
+      {name:'Fernanda R.', date:'2 abr 2026', stars:5, text:'Presente para meu filho. Ele amou! O escudo bordado ficou perfeito, muito diferente das falsificações que vendem por aí.'},
+      {name:'João S.', date:'18 mar 2026', stars:4, text:'Produto excelente, nota 10 pelo tecido e acabamento. Tirei um ponto porque demorou 3 dias além do prazo prometido, mas chegou bem embalado.'},
+    ]
+  },
+  {
+    id:1, name:'Corinthians', nation:'São Paulo · Brasil', type:'Camisa Titular 2025/26',
+    price:'R$ 269,90', priceNum:269.90, old:null, emoji:'⚫⚪',
+    badge:'lancamento', label:'Lançamento', cat:['nacional'],
+    emojis:['⚫⚪','🖤🤍','⚫🔲'],
+    colorNames:['Titular','Away','Goleiro'],
+    colorHex:['#1A1A1A','#FFFFFF','#808080'],
+    desc:'O Timão com tudo novo para 2025/26. Camisa oficial com design minimalista que respeita a tradição alvinegra, com tecnologia de resfriamento ativo para dias quentes.',
+    features:['Tecnologia Cool-Tech — resfriamento ativo','Escudo bordado tridimensional','Tecido antissuar','Mangas raglan para maior amplitude de movimento','Patch especial 115 anos'],
+    specs:[['Material','Poliéster Premium'],['Corte','Regular Fit'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Patch','115 Anos'],['Origem','Brasil']],
+    rating:4.7, reviews:198,
+    userReviews:[
+      {name:'André P.', date:'5 jun 2026', stars:5, text:'Vai Corinthians! Camisa chegou perfeita, muito bem embalada. O patch dos 115 anos ficou lindo!'},
+      {name:'Tatiana L.', date:'20 mai 2026', stars:4, text:'Tecido ótimo e caimento muito bom. Recomendo comprar um tamanho acima se preferir usar mais folgada.'},
+      {name:'Ricardo O.', date:'8 mai 2026', stars:5, text:'Comprei para o meu pai aniversariante e ele ficou emocionado. Qualidade muito acima da esperada pelo preço.'},
+    ]
+  },
+  {
+    id:2, name:'Palmeiras', nation:'São Paulo · Brasil', type:'Camisa Titular 2025/26',
+    price:'R$ 269,90', priceNum:269.90, old:null, emoji:'🟢⚪',
+    badge:null, label:null, cat:['nacional'],
+    emojis:['🟢⚪','⚪🟢','🟢🟢'],
+    colorNames:['Titular','Away','Third'],
+    colorHex:['#006633','#FFFFFF','#004422'],
+    desc:'Verde que é paixão. A camisa do Palmeiras para 2025/26 chega com um design que homenageia o centenário das conquistas mais marcantes do clube.',
+    features:['Tecido respirável ultraleveza','Escudo bordado em relevo','Faixa diagonal exclusiva','Gola careca com acabamento premium','Numeração oficial da liga'],
+    specs:[['Material','Poliéster 93% / Elastano 7%'],['Corte','Slim Fit'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Licença','Oficial CBF'],['Origem','Brasil']],
+    rating:4.8, reviews:241,
+    userReviews:[
+      {name:'Patricia K.', date:'3 jun 2026', stars:5, text:'Belíssima camisa! O verde ficou muito mais vibrante do que nas fotos. Estou apaixonada.'},
+      {name:'Marcelo T.', date:'15 mai 2026', stars:5, text:'Produto oficial mesmo, diferente das piratas. Vale cada centavo, comprarei mais modelos.'},
+      {name:'Luisa C.', date:'2 mai 2026', stars:4, text:'Muito boa! Só achei que o tamanho M é um pouco pequeno. Recomendo pegar G se for usar no dia a dia.'},
+    ]
+  },
+  {
+    id:3, name:'Real Madrid', nation:'Madrid · Espanha', type:'Camisa Titular 2025/26',
+    price:'R$ 399,90', priceNum:399.90, old:'R$ 449,90', emoji:'⚪👑',
+    badge:'lancamento', label:'Lançamento', cat:['europa'],
+    emojis:['⚪👑','🔵👑','🟣👑'],
+    colorNames:['Titular','Away','Third'],
+    colorHex:['#FFFFFF','#003580','#6600CC'],
+    desc:'Los Blancos estreiam a camisa mais elegante da história do clube para 2025/26. Design minimalista com bordado dourado discreto e tecido AeroSwift de última geração.',
+    features:['Tecnologia AeroSwift — leveza extrema','Escudo e patrocínio bordados a ouro','Corte atlético com costura flat-seam','Certificado de autenticidade incluso','Numeração La Liga oficial'],
+    specs:[['Material','Poliéster AeroSwift'],['Corte','Atlético'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Liga','La Liga / UCL'],['Origem','Espanha']],
+    rating:4.9, reviews:87,
+    userReviews:[
+      {name:'Bruno A.', date:'1 jun 2026', stars:5, text:'Presente de aniversário para mim mesmo. Chegou com certificado de autenticidade e embalagem premium. Simplesmente perfeita.'},
+      {name:'Camila F.', date:'22 mai 2026', stars:5, text:'Meu marido é louco por Real Madrid e ficou emocionado! A qualidade é absurda, muito diferente das réplicas.'},
+      {name:'Diego R.', date:'10 mai 2026', stars:4, text:'Ótima camisa, tecido diferenciado. Achei o prazo de entrega longo (10 dias), mas valeu a espera.'},
+    ]
+  },
+  {
+    id:4, name:'Barcelona', nation:'Catalunha · Espanha', type:'Camisa Away 2025/26',
+    price:'R$ 389,90', priceNum:389.90, old:null, emoji:'🔵🔴',
+    badge:'exclusivo', label:'Exclusivo', cat:['europa'],
+    emojis:['🔵🔴','🟡🔴','⚫🔵'],
+    colorNames:['Titular','Away','Third'],
+    colorHex:['#A50044','#FFED02','#1A1A1A'],
+    desc:'Més que un club. A camisa do Barça para 2025/26 traz as clássicas listras verticais em novo azul-grená com toque dourado na gola, celebrando a tradição catalã.',
+    features:['Listras verticais azul-grená clássicas','Escudo bordado em fio premium','Tecnologia Dri-Fit ADV','Patch "125 Anos" comemorativo','Gola com acabamento dourado'],
+    specs:[['Material','Poliéster Dri-Fit ADV'],['Corte','Slim'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Patch','125 Anos'],['Origem','Espanha']],
+    rating:4.7, reviews:63,
+    userReviews:[
+      {name:'Isabela M.', date:'28 mai 2026', stars:5, text:'Exclusividade total! Não achei essa versão em lugar nenhum e aqui chegou em 2 dias. Qualidade impecável.'},
+      {name:'Felipe N.', date:'14 mai 2026', stars:4, text:'Camisa linda, o patch dos 125 anos é um detalhe incrível. Embalagem deixou a desejar um pouco, mas o produto é top.'},
+    ]
+  },
+  {
+    id:5, name:'Seleção Brasileira', nation:'Brasil · Copa do Mundo 2026', type:'Camisa Titular Copa 2026',
+    price:'R$ 349,90', priceNum:349.90, old:null, emoji:'🟡🟢',
+    badge:'mais-vendido', label:'Mais Vendido', cat:['selecoes'],
+    emojis:['🟡🟢','⚫🟢','🔵🟢'],
+    colorNames:['Titular','Away','GK'],
+    colorHex:['#F5CE00','#1A7A3A','#003580'],
+    desc:'A camisa mais icônica do futebol mundial em sua versão oficial para a Copa do Mundo 2026. Amarelo canarinho com detalhes verdes e azuis, escudo bordado da CBF e tecnologia de ponta.',
+    features:['Tecnologia Dri-Fit Stadium','Escudo da CBF bordado com fio dourado','Patch oficial Copa do Mundo 2026','Corte confortável para torcedor','Lavagem à máquina até 40°C'],
+    specs:[['Material','Poliéster Reciclado'],['Corte','Confort Fit'],['Temporada','Copa 2026'],['Tipo','Camisa Titular'],['Licença','Oficial CBF'],['Origem','Brasil']],
+    rating:5.0, reviews:512,
+    userReviews:[
+      {name:'Rodrigo B.', date:'10 jun 2026', stars:5, text:'Para a Copa! Comprei para a família inteira. A qualidade é perfeita e o amarelo é exatamente como na TV. Recomendo 1000%.'},
+      {name:'Aline S.', date:'5 jun 2026', stars:5, text:'Chegou rapidíssimo! Já estou usando para torcer. Produto maravilhoso, idêntico ao que os jogadores usam.'},
+      {name:'Gustavo L.', date:'1 jun 2026', stars:5, text:'Presentes para meus sobrinhos. Todos ficaram super felizes! Embalagem bonita, produto autêntico. Parabéns!'},
+    ]
+  },
+  {
+    id:6, name:'Brasil Retrô 94', nation:'Brasil · EUA 1994', type:'Edição Especial Retrô',
+    price:'R$ 319,90', priceNum:319.90, old:null, emoji:'🏆🟡',
+    badge:'exclusivo', label:'Exclusivo', cat:['retro','selecoes'],
+    emojis:['🏆🟡','⚫🟡','🟡⚽'],
+    colorNames:['Campeã','Alternativa','Especial'],
+    colorHex:['#F5CE00','#1A1A1A','#009B3A'],
+    desc:'A camisa do tetracampeonato! Reprodução fiel da camiseta que Romário, Bebeto e companhia usaram na Copa de 1994 nos Estados Unidos. Tecido vintage, colarinho polo e acabamento autêntico da época.',
+    features:['Reprodução 100% fiel ao original','Tecido vintage — toque e aspecto da época','Colarinho polo icônico dos anos 90','Numeração em silk-screen original','Patch Campeão do Mundo 1994'],
+    specs:[['Material','Poliéster 100% (estilo vintage)'],['Corte','Regular (folgado, estilo 90s)'],['Temporada','Retrô 1994'],['Tipo','Edição Especial'],['Patch','Tetracampeão 1994'],['Origem','Brasil']],
+    rating:4.8, reviews:178,
+    userReviews:[
+      {name:'Sérgio M.', date:'20 mai 2026', stars:5, text:'Perfeita! Igualzinha a que eu tinha criança. Estou emocionado com a qualidade e fidelidade ao original. Obrigado!'},
+      {name:'Vera A.', date:'8 mai 2026', stars:5, text:'Comprei para o meu pai que viveu o tetra. Ele ficou chorando de alegria. Melhor presente que já dei na vida.'},
+      {name:'Paulo H.', date:'25 abr 2026', stars:4, text:'Muito boa! O único ponto é que o corte é bem folgado como era nos anos 90. Para quem prefere slim, talvez não curta, mas é fiel ao original!'},
+    ]
+  },
+  {
+    id:7, name:'Manchester City', nation:'Manchester · Inglaterra', type:'Camisa Titular 2025/26',
+    price:'R$ 379,90', priceNum:379.90, old:'R$ 419,90', emoji:'🔵🌟',
+    badge:null, label:null, cat:['europa'],
+    emojis:['🔵🌟','⚪🌟','🟡🌟'],
+    colorNames:['Titular','Away','Third'],
+    colorHex:['#6CABDD','#FFFFFF','#FFD700'],
+    desc:'Os Citizens estreiam a camisa azul celeste mais tecnológica de sua história. Tecido Aeroswift com ventilação integrada, escudo bordado e a elegância que levou o City ao topo da Europa.',
+    features:['Tecido Aeroswift com ventilação integrada','Escudo bordado em relevo','Costura plana para conforto máximo','Certificado oficial Premier League','Tecnologia termorreguladora'],
+    specs:[['Material','Poliéster Aeroswift'],['Corte','Atlético'],['Temporada','2025/26'],['Tipo','Camisa Titular'],['Liga','Premier League / UCL'],['Origem','Inglaterra']],
+    rating:4.6, reviews:54,
+    userReviews:[
+      {name:'Thiago P.', date:'15 mai 2026', stars:5, text:'Melhor camisa que já comprei. O azul celeste é incrível ao vivo, fotos não fazem jus. Chegou muito bem embalada.'},
+      {name:'Natalia C.', date:'5 mai 2026', stars:4, text:'Produto excelente! Paguei parcelado e foi muito fácil. Recomendo para todos os torcedores do City.'},
+    ]
+  },
+];
+
+let cartCount = 0;
+let activeFilter = 'todos';
+let currentProduct = null;
+let selectedSize = null;
+let selectedColor = 0;
+let qty = 1;
+
+// ── NAVIGATION ──
+function goHome() {
+  showPage('page-home');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0});
+}
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+// ── PRODUCT PAGE ──
+function openProduct(id) {
+  currentProduct = jerseys[id];
+  selectedSize = null;
+  selectedColor = 0;
+  qty = 1;
+
+  const p = currentProduct;
+
+  // breadcrumb
+  document.getElementById('bc-name').textContent = p.name;
+
+  // gallery
+  document.getElementById('pd-emoji').textContent = p.emojis[0];
+  const badgeEl = document.getElementById('pd-badge');
+  if (p.badge) {
+    badgeEl.style.display = '';
+    badgeEl.textContent = p.label;
+    badgeEl.className = `gallery-badge badge-${p.badge}`;
+  } else {
+    badgeEl.style.display = 'none';
+  }
+
+  // thumbs
+  const thumbsEl = document.getElementById('pd-thumbs');
+  thumbsEl.innerHTML = p.emojis.map((e,i) => `
+    <div class="thumb ${i===0?'active':''}" onclick="selectThumb(this,${i})">${e}</div>
+  `).join('');
+
+  // info
+  document.getElementById('pd-nation').textContent = p.nation;
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-type').textContent = p.type;
+  document.getElementById('pd-rating').textContent = p.rating.toFixed(1);
+  document.getElementById('pd-rcount').textContent = `(${p.reviews.toLocaleString('pt-BR')} avaliações)`;
+  document.getElementById('pd-rev-score').textContent = p.rating.toFixed(1);
+  document.getElementById('pd-rev-total').textContent = `${p.reviews.toLocaleString('pt-BR')} avaliações`;
+
+  // price
+  const oldEl = document.getElementById('pd-old-price');
+  oldEl.textContent = p.old ? `De: ${p.old}` : '';
+  document.getElementById('pd-price').textContent = p.price;
+  const installment = (p.priceNum / 10).toFixed(2).replace('.',',');
+  document.getElementById('pd-installment').textContent = `ou 10x de R$ ${installment} sem juros`;
+  const pixPrice = (p.priceNum * 0.95).toFixed(2).replace('.',',');
+  document.getElementById('pd-pix-price').textContent = `R$ ${pixPrice}`;
+
+  // sizes
+  const sizes = ['PP','P','M','G','GG','XG'];
+  const unavail = []; // none unavailable
+  document.getElementById('pd-sizes').innerHTML = sizes.map(s => `
+    <button class="size-opt ${unavail.includes(s)?'unavailable':''}" onclick="selectSize(this,'${s}')">${s}</button>
+  `).join('');
+  document.getElementById('pd-size-sel').textContent = '—';
+
+  // colors
+  document.getElementById('pd-colors').innerHTML = p.colorHex.map((hex,i) => `
+    <div class="color-swatch ${i===0?'selected':''}" style="background:${hex}" onclick="selectColor(this,${i})" title="${p.colorNames[i]}"></div>
+  `).join('');
+
+  // qty
+  document.getElementById('pd-qty').textContent = 1;
+
+  // description tab
+  document.getElementById('pd-desc-text').textContent = p.desc;
+  document.getElementById('pd-features').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+
+  // specs tab
+  document.getElementById('pd-specs-table').innerHTML = p.specs.map((row,i) => `
+    <div style="padding:0.75rem 1rem;font-size:0.8rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;background:${i%2===0?'rgba(255,255,255,0.03)':'transparent'};border-right:1px solid rgba(255,255,255,0.08)">${row[0]}</div>
+    <div style="padding:0.75rem 1rem;font-size:0.88rem;color:var(--white);background:${i%2===0?'rgba(255,255,255,0.03)':'transparent'}">${row[1]}</div>
+  `).join('');
+
+  // reviews tab
+  document.getElementById('pd-reviews').innerHTML = p.userReviews.map(r => `
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">${r.name}</span>
+        <span class="review-date">${r.date}</span>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">${r.text}</div>
+    </div>
+  `).join('');
+
+  // reset tabs
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.tab-btn').classList.add('active');
+  document.getElementById('tab-desc').classList.add('active');
+
+  // related (exclude current)
+  const related = jerseys.filter(j => j.id !== id).slice(0,4);
+  document.getElementById('related-grid').innerHTML = related.map(j => buildCard(j)).join('');
+
+  showPage('page-product');
+}
+
+function selectThumb(el, idx) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pd-emoji').textContent = currentProduct.emojis[idx];
+}
+
+function selectSize(el, size) {
+  if (el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.size-opt').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSize = size;
+  document.getElementById('pd-size-sel').textContent = size;
+}
+
+function selectColor(el, idx) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedColor = idx;
+  document.getElementById('pd-emoji').textContent = currentProduct.emojis[idx];
+  document.querySelectorAll('.thumb').forEach((t,i) => i===idx ? t.classList.add('active') : t.classList.remove('active'));
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, Math.min(10, qty + delta));
+  document.getElementById('pd-qty').textContent = qty;
+}
+
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+function addCurrentToCart() {
+  if (!selectedSize) { showToast('⚠️ Selecione um tamanho!'); return; }
+  cartCount += qty;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast(`✅ ${qty}x ${currentProduct.name} (${selectedSize}) adicionada!`);
+}
+
+function buyNow() {
+  if (!selectedSize) { showToast('⚠️ Selecione um tamanho!'); return; }
+  addCurrentToCart();
+  setTimeout(() => showToast('🛒 Redirecionando para o pagamento...'), 1200);
+}
+
+// ── HOME GRID ──
+function buildCard(j) {
+  return `
+    <div class="jersey-card" onclick="openProduct(${j.id})">
+      ${j.badge ? `<div class="badge badge-${j.badge}">${j.label}</div>` : ''}
+      <div class="jersey-img-wrap">
+        <div class="jersey-img">${j.emoji}</div>
+        <div class="jersey-diagonal"></div>
+      </div>
+      <div class="jersey-body">
+        <div class="jersey-nation">${j.nation}</div>
+        <div class="jersey-name">${j.name}</div>
+        <div class="jersey-type">${j.type}</div>
+      </div>
+      <div class="jersey-footer">
+        <div>
+          ${j.old ? `<div class="jersey-price-old">${j.old}</div>` : ''}
+          <div class="jersey-price">${j.price}</div>
+        </div>
+        <button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart('${j.name}')">+ Carrinho</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderJerseys(filter) {
+  const grid = document.getElementById('jersey-grid');
+  const filtered = filter === 'todos' ? jerseys : jerseys.filter(j => j.cat.includes(filter));
+  grid.innerHTML = filtered.map(j => buildCard(j)).join('');
+}
+
+function setFilter(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = filter;
+  renderJerseys(filter);
+}
+
+function filterBy(cat) {
+  showPage('page-home');
+  document.getElementById('produtos').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    const btn = [...document.querySelectorAll('.filter-btn')].find(b =>
+      (cat==='nacional' && b.textContent.includes('Nacionais')) ||
+      (cat==='europa' && b.textContent.includes('Europeus')) ||
+      (cat==='selecoes' && b.textContent.includes('ele'))
+    );
+    if (btn) setFilter(btn, cat); else renderJerseys(cat);
+  }, 400);
+}
+
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast(`✅ ${name} adicionada ao carrinho!`);
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+renderJerseys('todos');
+</script>
+</body>
+</html>
